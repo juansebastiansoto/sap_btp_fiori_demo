@@ -1,0 +1,28 @@
+<mvc:View controllerName="fioridemo.controller.List"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="pageList" title="List Page" showNavButton="true" navButtonPress="onNavBack">
+        <headerContent>
+            <core:Fragment fragmentName="fioridemo.view.fragments.ButtonTheme" type="XML" />
+        </headerContent>
+        <content>
+            <OverflowToolbar >
+                <SearchField width="100%" liveChange="onSearchField" />
+            </OverflowToolbar>
+            <List id="listProducts"
+                  headerText="Products" 
+                  items="{path: 'mNorthwind>/Products'}"
+                  mode="SingleSelectMaster"
+                  itemPress="onItemPressList"
+                  growing="true"
+                  growingThreshold="10">
+                <StandardListItem title="{mNorthwind>ProductID} - {mNorthwind>ProductName}"
+                                  counter="{mNorthwind>UnitsInStock}"
+                                  highlight="{= ${mNorthwind>Discontinued} === true ? 'Error' : ${mNorthwind>UnitsInStock} > 20 ? 'Success' : 'Warning' }"
+                                  type="Active" />
+            
+            </List>
+        </content>
+    </Page>
+</mvc:View>

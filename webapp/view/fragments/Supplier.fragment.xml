@@ -1,0 +1,80 @@
+<core:FragmentDefinition
+    controllerName="fioridemo.controller.Supplier"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+>
+    <Popover
+        id="popupSupplier"
+        title="Supplier information"
+        placement="Bottom"
+    >
+        <VBox class="sapUiSmallMargin">
+            <form:Form editable="true">
+                <form:layout>
+                    <form:ResponsiveGridLayout />
+                </form:layout>
+
+                <form:FormContainer>
+                    <form:formElements>
+                        <form:FormElement label="Supplier ID">
+                            <form:fields>
+                                <Text text="{mNorthwind>Supplier/SupplierID}" />
+                            </form:fields>
+                        </form:FormElement>
+
+                        <form:FormElement label="Company name">
+                            <form:fields>
+                                <Text
+                                    text="{mNorthwind>Supplier/CompanyName}"
+                                />
+                            </form:fields>
+                        </form:FormElement>
+
+                        <form:FormElement label="Contact Name">
+                            <form:fields>
+                                <Text
+                                    text="{mNorthwind>Supplier/ContactName}"
+                                />
+                            </form:fields>
+                        </form:FormElement>
+
+                        <form:FormElement label="Contact Title">
+                            <form:fields>
+                                <Text
+                                    text="{mNorthwind>Supplier/ContactTitle}"
+                                />
+                            </form:fields>
+                        </form:FormElement>
+
+                        <form:FormElement label="Address">
+                            <form:fields>
+                                <Link
+                                    icon="sap-icon://map"
+                                    href="https://www.openstreetmap.org/search?query={mNorthwind>Supplier/Address} {mNorthwind>Supplier/City} {mNorthwind>Supplier/Region} {mNorthwind>Supplier/Country}"
+                                    text="{mNorthwind>Supplier/Address} - {mNorthwind>Supplier/City} - {mNorthwind>Supplier/Region} - {mNorthwind>Supplier/Country}"
+                                    target="_blank"
+                                />
+                            </form:fields>
+                        </form:FormElement>
+
+                        <form:FormElement label="Phone Number">
+                            <form:fields>
+                                <Text
+                                    text="{mNorthwind>Supplier/Phone}"
+                                    class="sapUiVisibleOnlyOnDesktop"
+                                />
+                                <Link
+                                    href="{= 'tel:' + ${mNorthwind>Supplier/Phone} }"
+                                    text="{mNorthwind>Supplier/Phone}"
+                                    class="sapUiHideOnDesktop"
+                                />
+                            </form:fields>
+                        </form:FormElement>
+                    </form:formElements>
+                </form:FormContainer>
+            </form:Form>
+        </VBox>
+    </Popover>
+</core:FragmentDefinition>

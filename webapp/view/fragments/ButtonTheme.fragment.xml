@@ -1,0 +1,9 @@
+<core:FragmentDefinition
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+
+    <Button text="Light" icon="sap-icon://light-mode" press="onThemeSelection" app:theme="L" />
+    <Button text="Dark"  icon="sap-icon://dark-mode" press="onThemeSelection" app:theme="D" />
+
+</core:FragmentDefinition>

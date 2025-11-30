@@ -1,0 +1,51 @@
+<mvc:View
+    controllerName="fioridemo.controller.SalesOrderList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="salesOrdersList"
+        title="List Page"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+    >
+        <headerContent>
+            <core:Fragment
+                fragmentName="fioridemo.view.fragments.ButtonTheme"
+                type="XML"
+            />
+        </headerContent>
+        <content>
+            <OverflowToolbar>
+                <SearchField
+                    width="100%"
+                    change="onSearchField"
+                />
+            </OverflowToolbar>
+            <List
+                id="salesOrdersProducts"
+                headerText="Sales Orders"
+                items="{path: 'mNorthwind>/Order_Subtotals'}"
+                mode="SingleSelectMaster"
+                itemPress="onItemPressList"
+                growing="true"
+                growingThreshold="10"
+            >
+                <StandardListItem
+                    title="{mNorthwind>OrderID}"
+                    counter="{
+                        path: 'mNorthwind>Subtotal',
+                        type: 'sap.ui.model.type.Float',
+                        formatOptions: {
+                            minFractionDigits: 2,
+                            maxFractionDigits: 2
+                        }
+                    }"
+                    highlight="{ = ${mNorthwind>Subtotal} &lt; 500 ? 'Success' : ${mNorthwind>Subtotal} &gt; 1000 ? 'Error' : 'Warning' }"
+                    type="Active"
+                />
+            </List>
+        </content>
+    </Page>
+</mvc:View>

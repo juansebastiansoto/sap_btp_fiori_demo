@@ -1,0 +1,22 @@
+{
+    "tileCollection": [
+        {
+            "title": "Products",
+            "description": "Show all products in the system",
+            "icon": "sap-icon://list",
+            "view": "ViewList"
+        },
+        {
+            "title": "Add Product",
+            "description": "Create a new product",
+            "icon": "sap-icon://form",
+            "view": "FormList"
+        },
+        {
+            "title": "Orders",
+            "description": "View sales orders",
+            "icon": "sap-icon://sales-order",
+            "view": "SalesOrderList"
+        }
+    ]
+}
